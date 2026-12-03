@@ -44,15 +44,19 @@ int main()
         q.pop();
 
         int run = min(tq, rt[p]);         // run for one quantum (or less)
-        t += run;
         rt[p] -= run;
 
-        for (int i = 0; i < n; i++)       // arrivals during this slice go BEFORE p
-        {
-            if (!inq[i] && at[i] <= t)
+        for (int k = 0; k < run; k++)     // advance 1 unit at a time, so processes arriving
+        {                                 // during this slice join in arrival order (before p)
+            t++;
+
+            for (int i = 0; i < n; i++)
             {
-                q.push(i);
-                inq[i] = 1;
+                if (!inq[i] && at[i] <= t)
+                {
+                    q.push(i);
+                    inq[i] = 1;
+                }
             }
         }
 
